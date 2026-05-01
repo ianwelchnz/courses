@@ -31,6 +31,7 @@ PUBLIC_KEY_PEM = _public_key.public_bytes(
 )
 
 ISSUER = "http://localhost:8000"
+KEY_ID = "rsa-2048"         # included in JWT header and JWKS so PyJWKClient can match keys
 ACCESS_TOKEN_TTL  = 900    # 15 minutes
 REFRESH_TOKEN_TTL = 2_592_000  # 30 days
 
@@ -45,7 +46,8 @@ def create_access_token(user_id: str, client_id: str, scopes: list[str]) -> str:
         "exp": now + ACCESS_TOKEN_TTL,
         "scope": " ".join(scopes),
     }
-    return jwt.encode(payload, PRIVATE_KEY_PEM, algorithm="RS256")
+    return jwt.encode(payload, PRIVATE_KEY_PEM, algorithm="RS256",
+                      headers={"kid": KEY_ID})
 
 
 def verify_access_token(token: str) -> Optional[dict]:

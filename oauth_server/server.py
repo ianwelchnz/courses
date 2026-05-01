@@ -422,11 +422,13 @@ def jwks():
             n.to_bytes(length, "big")
         ).rstrip(b"=").decode()
 
+    from tokens import KEY_ID
     return jsonify({
         "keys": [{
             "kty": "RSA",
             "use": "sig",
             "alg": "RS256",
+            "kid": KEY_ID,
             "n":   _b64(nums.n, 256),
             "e":   _b64(nums.e, 3),
         }]
