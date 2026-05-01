@@ -22,6 +22,7 @@ Runs on:         http://localhost:9000
 """
 import base64
 import hashlib
+import html
 import secrets
 import time
 import urllib.parse
@@ -199,7 +200,8 @@ def callback():
     error = request.args.get("error")
     if error:
         desc = request.args.get("error_description", "")
-        return _page(f"<h2>Authorization error</h2><p><b>{error}</b>: {desc}</p>"
+        return _page(f"<h2>Authorization error</h2>"
+                     f"<p><b>{html.escape(error)}</b>: {html.escape(desc)}</p>"
                      '<p><a href="/login">Try again</a></p>')
 
     # CSRF guard — state must match what we stored before the redirect.
